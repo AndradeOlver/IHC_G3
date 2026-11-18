@@ -1,0 +1,17 @@
+# Ignorar archivos temporales de Microsoft Word
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Ignorar caché de Python y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Ignorar archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
