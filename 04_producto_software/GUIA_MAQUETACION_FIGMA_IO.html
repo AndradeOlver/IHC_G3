@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva de Maquetación en Figma — I&O (WCAG 2.1 AA)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root {
+    --navy: #0F2043;
+    --gold: #FFC000;
+    --bg: #F8FAFC;
+    --text: #1E293B;
+    --muted: #475569;
+    --border: #CBD5E1;
+    --ok: #047857;
+    --warn: #B45309;
+    --err: #B91C1C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header { background: var(--navy); color: #fff; padding: 24px 28px; border-radius: 14px; border-bottom: 6px solid var(--gold); margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  header h1 { font-size: 1.45rem; margin-bottom: 4px; }
+  header p { font-size: 0.88rem; color: #E2E8F0; }
+  .rules-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .rule-pill { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); padding: 12px 15px; border-radius: 10px; font-size: 0.85rem; }
+  .rule-pill strong { color: var(--navy); display: block; margin-bottom: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab { background: #fff; border: 1px solid var(--border); color: var(--navy); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.88rem; transition: 0.15s; }
+  .tab:hover { border-color: var(--navy); }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 3px 8px rgba(15,32,67,0.2); }
+  .panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .panel.active { display: block; }
+  h2 { color: var(--navy); font-size: 1.22rem; margin-bottom: 14px; border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+  h3 { color: var(--navy); font-size: 1.02rem; margin: 16px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.87rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+  th { background: #F1F5F9; color: var(--navy); font-weight: 700; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 12px 0; }
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #F8FAFC; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 12px 0 20px; }
+  .swatch { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.12s; background: #fff; }
+  .swatch:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .swatch-top { padding: 18px 14px; font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; }
+  .swatch-body { padding: 10px 14px; font-size: 0.81rem; color: var(--text); }
+  .copy-tag { font-size: 0.72rem; background: rgba(255,255,255,0.22); padding: 2px 7px; border-radius: 4px; }
+  .mock-box { border: 2px dashed #94A3B8; border-radius: 12px; padding: 16px; background: #F8FAFC; margin: 12px 0; }
+  .btn-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; margin: 4px; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-gold { background: var(--gold); color: #111827; }
+  .btn-focus { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .kbd { background: rgba(255,255,255,0.2); padding: 2px 7px; border-radius: 4px; font-family: monospace; font-size: 0.82rem; }
+  .color-chip { display: inline-flex; flex-direction: column; align-items: center; border: 2px solid var(--navy); border-radius: 8px; padding: 6px 10px; min-width: 115px; min-height: 48px; background: #fff; font-size: 0.78rem; font-weight: 600; margin: 4px; }
+  .pattern-olive { width: 100%; height: 18px; border-radius: 4px; margin-bottom: 4px; background: repeating-linear-gradient(45deg, #3F4E2B, #3F4E2B 5px, #556B2F 5px, #556B2F 10px); }
+  .pattern-navy { width: 100%; height: 18px; border-radius: 4px; margin-bottom: 4px; background: repeating-linear-gradient(90deg, #0F2043, #0F2043 6px, #1E3A8A 6px, #1E3A8A 12px); }
+  .pattern-wine { width: 100%; height: 18px; border-radius: 4px; margin-bottom: 4px; background: radial-gradient(#7F1D1D 2px, #991B1B 2px); background-size: 8px 8px; }
+  .badge-ok { background: var(--ok); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .badge-warn { background: var(--warn); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .badge-err { background: var(--err); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff; border-left: 5px solid var(--gold); padding: 10px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; display: none; z-index: 999; }
+  .check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.87rem; }
+  .check-row input { width: 18px; height: 18px; cursor: pointer; }
+  code { background: #E2E8F0; padding: 2px 6px; border-radius: 4px; font-size: 0.84rem; color: #0F2043; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><i class="fa-solid fa-palette" aria-hidden="true"></i> Guía Interactiva de Maquetación en Figma — Sistema Omnicanal I&O</h1>
+      <p>Manual visual con Design Tokens clicables, Componentes Auto-Layout en vivo, 6 Vistas y Checklist de las 12 Capturas</p>
+    </div>
+    <div style="background:var(--gold);color:#111827;padding:8px 14px;border-radius:999px;font-weight:800;font-size:0.82rem;">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Documentos 01 a 05 Aprobados
+    </div>
+  </header>
+
+  <div class="rules-bar">
+    <div class="rule-pill">
+      <strong>1. Visibilidad Diferenciada de Stock</strong>
+      Cliente comprador: solo ve <code><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible</code> / <code><i class="fa-solid fa-icons" aria-hidden="true"></i> No disponible</code>. Personal interno: ve el <strong>stock exacto por SKU</strong> y alertas &le; 5.
+    </div>
+    <div class="rule-pill">
+      <strong>2. Préstamos a 7 Días (RN-PRE-01 / 02)</strong>
+      Conmutador <em>"¿Gerente disponible?: No"</em> habilita al Almacenero a emitir la <strong>Constancia Formal de Préstamo</strong> con plazo máximo de <strong>7 días</strong>.
+    </div>
+    <div class="rule-pill">
+      <strong>3. WCAG 2.1 AA Nativo (Sin barra flotante)</strong>
+      Prohibido poner botones flotantes de accesibilidad (<code>MHU-05</code>). Contraste, tramas para daltonismo y botones &ge; 44/48 px son nativos.
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(0,this)">Paso 1: Frames y Grillas</button>
+    <button class="tab" onclick="showTab(1,this)">Paso 2: Colores y Tipografía</button>
+    <button class="tab" onclick="showTab(2,this)">Paso 3: Componentes en Vivo</button>
+    <button class="tab" onclick="showTab(3,this)">Paso 4: Las 6 Vistas a Maquetar</button>
+    <button class="tab" onclick="showTab(4,this)">Paso 5: Checklist 12 Capturas (.png)</button>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="panel active" id="tab0">
+    <h2><i class="fa-solid fa-icons" aria-hidden="true"></i> Paso 1: Configurar Páginas, Frames y Layout Grids (Bootstrap 5.3 + CSS3 Grid/Flexbox)</h2>
+    <p style="font-size:0.9rem;margin-bottom:12px;">Crea tu archivo en Figma con estas <strong>4 páginas</strong>: <code>01_Design_System_Tokens</code> · <code>02_Ecommerce_Cliente</code> · <code>03_Interno_POS_Almacen_Dashboard</code> · <code>04_Exportables_12_Evidencias</code>.</p>
+    <div class="grid-cards">
+      <div class="card">
+        <h3><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Smartphone (Mobile-First)</h3>
+        <p><strong>Frame:</strong> <code>360 × 800 px</code></p>
+        <p><strong>Layout Grid:</strong> 4 columnas · Margen <code>16 px</code> · Gutter <code>12 px</code></p>
+        <p style="font-size:0.83rem;color:var(--muted);margin-top:6px;">Para Catálogo E-commerce (Vista 01) y Checkout en 3 pasos (Vista 02). Barra inferior fija para el pulgar.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-icons" aria-hidden="true"></i> Tablet (Sala y Almacén)</h3>
+        <p><strong>Frame:</strong> <code>768 × 1024 px</code></p>
+        <p><strong>Layout Grid:</strong> 8 columnas · Margen <code>24 px</code> · Gutter <code>16 px</code></p>
+        <p style="font-size:0.83rem;color:var(--muted);margin-top:6px;">Para Almacenero y Vendedor en pasillos: Préstamos RN-PRE-01 (Vista 04) y Guías Courier (Vista 05).</p>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-desktop" aria-hidden="true"></i> Desktop / POS / Gerencia</h3>
+        <p><strong>Frame:</strong> <code>1440 × 900 px</code></p>
+        <p><strong>Layout Grid:</strong> 12 columnas · Margen <code>48 px</code> (POS: <code>24 px</code>) · Gutter <code>24 px</code></p>
+        <p style="font-size:0.83rem;color:var(--muted);margin-top:6px;">Para Terminal POS Caja Rápida (Vista 03), Dashboard Gerencial + Planilla (Vista 06) y Web Desktop.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="panel" id="tab1">
+    <h2><i class="fa-solid fa-palette" aria-hidden="true"></i> Paso 2: Tokens de Color WCAG 2.1 (Haz clic en cualquier tarjeta para copiar el HEX)</h2>
+    <div class="swatch-grid">
+      <div class="swatch" onclick="copyText('#0F2043')"><div class="swatch-top" style="background:#0F2043;color:#FFFFFF"><span>#0F2043</span><span class="copy-tag">Copiar HEX</span></div><div class="swatch-body"><strong>Primary / Navy I&O</strong><br>Texto: #FFFFFF · Contraste: <strong>16.12:1 (AAA)</strong><br>Navbar, Sidebar, Botón primario</div></div>
+      <div class="swatch" onclick="copyText('#FFC000')"><div class="swatch-top" style="background:#FFC000;color:#111827"><span>#FFC000</span><span class="copy-tag" style="background:rgba(0,0,0,0.12)">Copiar HEX</span></div><div class="swatch-body"><strong>Accent / Gold Moda</strong><br>Texto: #111827 · Contraste: <strong>11.45:1 (AAA)</strong><br>Botones CTA, Badges, Foco 3px</div></div>
+      <div class="swatch" onclick="copyText('#F8FAFC')"><div class="swatch-top" style="background:#F8FAFC;color:#1E293B;border-bottom:1px solid #CBD5E1"><span>#F8FAFC</span><span class="copy-tag" style="background:#E2E8F0">Copiar HEX</span></div><div class="swatch-body"><strong>Surface / Warm Bg</strong><br>Texto: #1E293B · Contraste: <strong>13.80:1 (AAA)</strong><br>Fondo general sin deslumbramiento</div></div>
+      <div class="swatch" onclick="copyText('#047857')"><div class="swatch-top" style="background:#047857;color:#FFFFFF"><span>#047857</span><span class="copy-tag">Copiar HEX</span></div><div class="swatch-body"><strong>Semantic / Success OK</strong><br>Texto: #FFFFFF · Contraste: <strong>5.48:1 (AA)</strong><br>Badge [<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible], Pago aprobado</div></div>
+      <div class="swatch" onclick="copyText('#B45309')"><div class="swatch-top" style="background:#B45309;color:#FFFFFF"><span>#B45309</span><span class="copy-tag">Copiar HEX</span></div><div class="swatch-body"><strong>Semantic / Warning Low</strong><br>Texto: #FFFFFF · Contraste: <strong>5.02:1 (AA)</strong><br>Alerta interna Stock &le; 5, Préstamo por vencer</div></div>
+      <div class="swatch" onclick="copyText('#B91C1C')"><div class="swatch-top" style="background:#B91C1C;color:#FFFFFF"><span>#B91C1C</span><span class="copy-tag">Copiar HEX</span></div><div class="swatch-body"><strong>Semantic / Danger Err</strong><br>Texto: #FFFFFF · Contraste: <strong>6.42:1 (AA)</strong><br>[<i class="fa-solid fa-icons" aria-hidden="true"></i> No disponible], Pago rechazado</div></div>
+      <div class="swatch" onclick="copyText('#000000')"><div class="swatch-top" style="background:#000000;color:#FFFF00"><span>#000000 + #FFFF00</span><span class="copy-tag">Copiar</span></div><div class="swatch-body"><strong>A11y / High Contrast</strong><br>Texto: #FFFF00 · Contraste: <strong>19.56:1 (AAA)</strong><br>Soporte <code>prefers-contrast: more</code></div></div>
+    </div>
+
+    <h3><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Paleta Científica Okabe-Ito (Exclusiva para Gráficos del Dashboard Vista 06)</h3>
+    <div class="swatch-grid">
+      <div class="swatch" onclick="copyText('#0072B2')"><div class="swatch-top" style="background:#0072B2;color:#FFFFFF"><span>#0072B2 — Azul Okabe</span><span class="copy-tag">Copiar</span></div><div class="swatch-body">Serie 1: Ventas Tienda Física (Relleno sólido + valor arriba)</div></div>
+      <div class="swatch" onclick="copyText('#E69F00')"><div class="swatch-top" style="background:#E69F00;color:#111827"><span>#E69F00 — Naranja Okabe</span><span class="copy-tag" style="background:rgba(0,0,0,0.12)">Copiar</span></div><div class="swatch-body">Serie 2: Ventas E-commerce (Trama diagonal + valor arriba)</div></div>
+      <div class="swatch" onclick="copyText('#009E73')"><div class="swatch-top" style="background:#009E73;color:#FFFFFF"><span>#009E73 — Verde Azulado</span><span class="copy-tag">Copiar</span></div><div class="swatch-body">Serie 3: Meta / Consignación (Trama punteada + valor arriba)</div></div>
+    </div>
+
+    <h3><i class="fa-solid fa-font" aria-hidden="true"></i> Escala Tipográfica en Figma (Fuente: Inter para pantallas · Arial &ge; 12pt para Guías/Boletas)</h3>
+    <table>
+      <tr><th>Estilo en Figma</th><th>Tamaño px (rem)</th><th>Peso / Line-Height</th><th>Muestra Visual en Escala Real</th></tr>
+      <tr><td><code>H1 / Título Vista</code></td><td>32 px (2.0 rem)</td><td>Bold 700 / 125%</td><td><span style="font-size:28px;font-weight:700;color:var(--navy)">Catálogo I&O Moda</span></td></tr>
+      <tr><td><code>H2 / Sección</code></td><td>24 px (1.5 rem)</td><td>Bold 700 / 130%</td><td><span style="font-size:22px;font-weight:700;color:var(--navy)">Constancia de Préstamo (RN-PRE-01)</span></td></tr>
+      <tr><td><code>H3 / Tarjeta</code></td><td>20 px (1.25 rem)</td><td>SemiBold 600 / 140%</td><td><span style="font-size:19px;font-weight:600;color:var(--navy)">Casaca Urbana Impermeable — S/ 165.00</span></td></tr>
+      <tr><td><code>Body / UI</code></td><td>16 px (1.0 rem)</td><td>Regular 400 / 150%</td><td><span style="font-size:16px">Precio incluye 18% IGV. Envío gratis en compras mayores a S/ 150.</span></td></tr>
+      <tr><td><code>Caption / Badge</code></td><td>14 px (0.875 rem)</td><td>Medium 500 / 140%</td><td><span style="font-size:14px;font-weight:500;color:var(--muted)">Mínimo permitido: 14 px (Prohibido usar 10px o 12px)</span></td></tr>
+    </table>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="panel" id="tab2">
+    <h2><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Paso 3: Los 6 Componentes Maestros en Vivo (Cópialos así en Figma con Auto-Layout)</h2>
+
+    <h3>1. Selector Multimodal de Color y Talla (DD-01 / MHU-01 / RN-ACC-02)</h3>
+    <div class="mock-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong>Prueba el cambio de rol para ver cómo debes diseñar cada variante en Figma:</strong>
+        <div>
+          <button class="tab active" id="btnCliente" onclick="setRole('cliente')"><i class="fa-solid fa-icons" aria-hidden="true"></i> Vista Cliente (E-commerce)</button>
+          <button class="tab" id="btnInterno" onclick="setRole('interno')"><i class="fa-solid fa-icons" aria-hidden="true"></i><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Vista Personal Interno (POS / Almacén)</button>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;margin-bottom:8px;"><strong>Color seleccionado (48×48 px mín. + Trama SVG + Nombre fijo abajo, nunca en tooltip):</strong></p>
+      <div>
+        <button type="button" class="color-chip active-chip" onclick="selectColor(this, 'Verde Olivo [Trama Diagonal]')" style="cursor:pointer;border:2px solid var(--navy);"><div class="pattern-olive"></div>Verde Olivo<br><small>[Trama Diagonal]</small></button>
+        <button type="button" class="color-chip" onclick="selectColor(this, 'Azul Marino [Trama Rayada]')" style="cursor:pointer;"><div class="pattern-navy"></div>Azul Marino<br><small>[Trama Rayada]</small></button>
+        <button type="button" class="color-chip" onclick="selectColor(this, 'Rojo Vino [Trama Punteada]')" style="cursor:pointer;"><div class="pattern-wine"></div>Rojo Vino<br><small>[Trama Punteada]</small></button>
+      </div>
+      <p style="font-size:0.85rem;margin:10px 0 6px;"><strong>Tallas (Observa la diferencia de stock según la regla aprobada):</strong></p>
+      <div id="tallasCliente">
+        <span class="badge-ok">Talla S: <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible</span>
+        <span class="badge-ok">Talla M: <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible</span>
+        <span class="badge-err">Talla L: <i class="fa-solid fa-icons" aria-hidden="true"></i> No disponible</span>
+        <span style="font-size:0.82rem;color:var(--muted);margin-left:8px;">(El cliente NUNCA ve cantidades numéricas)</span>
+      </div>
+      <div id="tallasInterno" style="display:none;">
+        <span class="badge-ok">Talla S: 14 unid. (SKU-01-S)</span>
+        <span class="badge-warn">Talla M: <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 4 unid. (Stock &le; 5)</span>
+        <span class="badge-err">Talla L: 0 unid. (Ver Alternativas)</span>
+        <span style="font-size:0.82rem;color:var(--muted);margin-left:8px;">(El personal interno SÍ ve el stock exacto y alertas &le; 5)</span>
+      </div>
+    </div>
+
+    <h3>2. Botones Operativos con Atajos de Teclado y Foco Visible 3px (DD-04 / MHU-04 / RN-ACC-03)</h3>
+    <div class="mock-box">
+      <button type="button" class="btn-demo btn-navy" onclick="demoAction('Atajo F2: Buscador rápido por SKU activado')"><span class="kbd">F2</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar SKU</button>
+      <button type="button" class="btn-demo btn-navy btn-focus" onclick="demoAction('Atajo F4: Ventana de cobro POS abierta (foco visible 3px)')"><span class="kbd">F4</span> <i class="fa-solid fa-credit-card" aria-hidden="true"></i> Cobrar Ticket (Con Foco 3px #FFC000)</button>
+      <button type="button" class="btn-demo btn-navy" onclick="demoAction('Atajo F6: Validación de RUC (11 dígitos) en SUNAT')"><span class="kbd">F6</span> <i class="fa-solid fa-receipt" aria-hidden="true"></i> Validar RUC (11 dígitos)</button>
+      <button type="button" class="btn-demo btn-gold" onclick="demoAction('Atajo F8: Boleta / Factura correlativa emitida')"><span class="kbd" style="background:rgba(0,0,0,0.15)">F8</span> <i class="fa-solid fa-print" aria-hidden="true"></i> Emitir Boleta / Factura SUNAT</button>
+    </div>
+
+    <h3>3. Conmutador Poka-Yoke para Constancia Formal de Préstamo a 7 Días (DD-02 / MHU-02 / RN-PRE-01 y 02)</h3>
+    <div class="mock-box">
+      <p style="font-weight:700;color:var(--navy);margin-bottom:8px;">¿Se encuentra el Gerente / Dueño presente en tienda?</p>
+      <button type="button" id="btnGerenteSi" class="tab" onclick="setGerente(true)" style="margin-right:8px;"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Sí (Autorización directa)</button>
+      <button type="button" id="btnGerenteNo" class="tab active" onclick="setGerente(false)"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> No — Habilitar Autorización Delegada al Almacenero (RN-PRE-01)</button>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" id="btnEmitirPrestamo" class="btn-demo btn-gold" onclick="emitirPrestamoDemo()"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Emitir Constancia Formal de Préstamo (RN-PRE-01)</button>
+        <span class="badge-warn"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Plazo máximo automático: +7 días calendario (RN-PRE-02)</span>
+      </div>
+    </div>
+
+    <h3>4. Checkout en 3 Pasos + Reserva 15 min + Reintento Tranquilizador PCI-DSS (DD-03 / MHU-03)</h3>
+    <div class="mock-box">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="badge-ok">① Datos y Envío <i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+        <span style="background:var(--navy);color:#fff;padding:3px 10px;border-radius:6px;font-size:0.8rem;font-weight:700;">② Pago Tokenizado PCI-DSS (Actual)</span>
+        <span style="background:#E2E8F0;padding:3px 10px;border-radius:6px;font-size:0.8rem;">③ Confirmación y Boleta</span>
+        <span class="badge-warn"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Reserva activa: 14:32 min</span>
+        <span class="badge-ok"><i class="fa-solid fa-truck" aria-hidden="true"></i> Envío GRATIS (&gt; S/ 150)</span>
+      </div>
+      <div style="background:#EFF6FF;border-left:4px solid #1D4ED8;padding:10px 14px;border-radius:6px;font-size:0.85rem;">
+        <strong><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Mensaje MHU-03 tras rechazo de pago:</strong> "No se realizó ningún cargo a tu tarjeta. Tus prendas siguen reservadas y tus datos de envío están guardados (Intento 1 de 3 disponibles)."
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="panel" id="tab3">
+    <h2><i class="fa-solid fa-desktop" aria-hidden="true"></i> Paso 4: Estructura Exacta de las 6 Vistas que debes armar en Figma</h2>
+    <table>
+      <tr><th>Vista</th><th>Frame Recomendado</th><th>Elementos Obligatorios que deben verse en el Frame</th></tr>
+      <tr>
+        <td><strong>Vista 01: Catálogo E-commerce Inclusivo</strong></td>
+        <td>Mobile <code>360×800</code> y Desktop <code>1440×900</code></td>
+        <td>• Navbar <code>#0F2043</code> sin botón flotante de accesibilidad (<code>MHU-05</code>).<br>• Tarjetas con precio final <strong>S/ con IGV incluido</strong> y botón <code>[<i class="fa-solid fa-ruler" aria-hidden="true"></i> Guía de medidas en cm]</code>.<br>• Selector de color con <strong>Nombre + Trama</strong> y tallas con <strong><code><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible</code> / <code><i class="fa-solid fa-icons" aria-hidden="true"></i> No disponible</code></strong> (sin números).</td>
+      </tr>
+      <tr>
+        <td><strong>Vista 02: Carrito y Checkout 3 Pasos</strong></td>
+        <td>Mobile <code>360×800</code> o Desktop <code>1440×900</code></td>
+        <td>• Temporizador de reserva de <strong>15 minutos</strong> (<code>RN-ECO-03</code>) y flete gratis &gt; S/ 150 (<code>RN-ENV-04</code>).<br>• Casilla <em>opt-in</em> <strong>desmarcada por defecto</strong> (<code>RN-MKT-03</code>).<br>• Pasarela tokenizada PCI-DSS (hasta 3 reintentos) y barra de los <strong>6 estados del pedido</strong> (<code>RN-ECO-04</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Vista 03: Terminal POS Tienda Física</strong></td>
+        <td>Desktop <code>1440×900</code> (12 cols: 7 izq + 5 der)</td>
+        <td>• Izquierda: Buscador <code>[F2]</code>, stock exacto por SKU (personal interno) y <strong>Bandeja de Prendas Alternativas</strong> ante stock 0 (<code>RN-VEN-02</code>).<br>• Derecha: Ticket con Boleta (DNI) / Factura (RUC 11 dígitos), descuento bloqueado a máx. 10% (<code>RN-VEN-03</code>) y botones con insignias <code>[F4]</code>, <code>[F6]</code>, <code>[F8]</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Vista 04: Préstamos y Constancia Formal</strong></td>
+        <td>Tablet <code>768×1024</code> o Desktop <code>1440×900</code></td>
+        <td>• Conmutador <strong>"¿Gerente disponible?: NO"</strong> activado.<br>• Botón <strong>"Emitir Constancia Formal de Préstamo (RN-PRE-01)"</strong> firmada por el Almacenero.<br>• Previsualización de la Constancia con <strong>vencimiento a 7 días calendario</strong> (<code>RN-PRE-02</code>) y estado <em>"En Consignación"</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Vista 05: Almacén, Compras y Guías Courier</strong></td>
+        <td>Tablet <code>768×1024</code> o Desktop <code>1440×900</code></td>
+        <td>• Botón 1 clic para <strong>Guía de Envío Courier</strong> (Arial &ge; 12pt, código tracking, control de hasta 2 intentos de reparto <code>RN-ENV-03</code> y validación con Vendedor <code>RN-ENV-02</code>).<br>• Checklist de recepción de compra: <strong>"Conforme con Guía de Remisión"</strong> antes de subir el stock (<code>RN-COM-03</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Vista 06: Dashboard Gerencial y Planilla</strong></td>
+        <td>Desktop <code>1440×900</code></td>
+        <td>• 4 KPIs superiores (Ventas +25%, Alertas Stock &le; 5, Préstamos a 7 días, SUS 88.5).<br>• Gráfico de barras con paleta <strong>Okabe-Ito</strong> (<code>#0072B2</code>, <code>#E69F00</code>, <code>#009E73</code>) + tramas + valores.<br>• Módulo de Planilla con widget de <strong>Liquidez Bancaria Verificada vs Nómina</strong> (<code>MHU-06</code> / <code>RN-FIN-02</code>).</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- PASO 5 -->
+  <div class="panel" id="tab4">
+    <h2><i class="fa-solid fa-camera" aria-hidden="true"></i> Paso 5: Checklist de las 12 Capturas a Exportar en <code>03_evidencias_ux/</code></h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">Marca cada captura a medida que la exportes desde Figma en formato <code>.png</code>. Haz clic en el nombre del archivo para copiarlo exacto:</p>
+    <div id="checklistContainer"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado al portapapeles</div>
+
+<script>
+const CAPTURAS = [
+  ["01_bmc_io.png", "Lienzo visual de los 9 bloques del Business Model Canvas (sin stacks tecnológicos en Recursos Clave)."],
+  ["02_design_thinking_empatia.png", "Mapa de Empatía + los 5 Hallazgos (H01–H05) y preguntas HMW (disponibilidad vs stock interno)."],
+  ["03_user_personas_io.png", "Fichas visuales de las 6 User Personas (UP-01 Valeria con deuteranopía a UP-06 Lucía CM)."],
+  ["04_impact_mapping_io.png", "Diagrama visual de Impact Mapping (Meta -> 4 Actores -> Impactos -> Entregables)."],
+  ["05_customer_journey_map_io.png", "Customer Journey Map de 6 etapas (Antes vs Después)."],
+  ["06_guia_estilos_wcag.png", "Lámina del Design System (colores con ratios WCAG AA/AAA, tipografía Inter rem y botones)."],
+  ["07_prototipo_ecommerce_accesible.png", "Vistas 01 y 02: Catálogo con selector para daltonismo (Disponible / No disponible) y Checkout 3 pasos."],
+  ["08_prototipo_pos_tienda.png", "Vista 03: Terminal POS con atajos F2–F8, stock exacto interno y bandeja de prendas alternativas."],
+  ["09_prototipo_prestamos_constancia.png", "Vista 04: Préstamos con switch '¿Gerente disponible?: No' y Constancia Formal RN-PRE-01 a 7 días."],
+  ["10_prototipo_almacen_envios.png", "Vista 05: Panel de almacén, Guía de Envío Courier en 1 clic y conformidad con Guía de Remisión."],
+  ["11_dashboard_interactivo_kpi.png", "Vista 06: Dashboard con alertas <= 5 unidades y Planilla con liquidez bancaria."],
+  ["12_vista_responsive_multidispositivo.png", "Mockup comparativo en Smartphone (360px), Tablet (768px) y Desktop (1440px) + Reflow 200%."]
+];
+
+let toastTimer = null;
+let gerenteDisponible = false;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = 'block';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.style.display = 'none'; }, 2200);
+}
+
+function showTab(idx, btn) {
+  document.querySelectorAll('.panel').forEach(function (p, i) {
+    p.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.tabs > .tab').forEach(function (b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+}
+
+function setRole(role) {
+  var tc = document.getElementById('tallasCliente');
+  var ti = document.getElementById('tallasInterno');
+  var bc = document.getElementById('btnCliente');
+  var bi = document.getElementById('btnInterno');
+  if (tc) tc.style.display = role === 'cliente' ? 'block' : 'none';
+  if (ti) ti.style.display = role === 'interno' ? 'block' : 'none';
+  if (bc) bc.classList.toggle('active', role === 'cliente');
+  if (bi) bi.classList.toggle('active', role === 'interno');
+  showToast(role === 'cliente' ? 'Vista Cliente: solo disponibilidad (sin cifras de stock)' : 'Vista Personal Interno: stock exacto y alertas');
+}
+
+function selectColor(el, label) {
+  document.querySelectorAll('.color-chip').forEach(function (c) {
+    c.style.border = '1px solid var(--border)';
+  });
+  if (el) el.style.border = '2px solid var(--navy)';
+  showToast('Color seleccionado: ' + label);
+}
+
+function setGerente(disponible) {
+  gerenteDisponible = !!disponible;
+  var bSi = document.getElementById('btnGerenteSi');
+  var bNo = document.getElementById('btnGerenteNo');
+  var bEmit = document.getElementById('btnEmitirPrestamo');
+  if (bSi) bSi.classList.toggle('active', gerenteDisponible);
+  if (bNo) bNo.classList.toggle('active', !gerenteDisponible);
+  if (bEmit) {
+    bEmit.innerHTML = gerenteDisponible
+      ? '<i class="fa-solid fa-check-double" aria-hidden="true"></i> Registrar Préstamo con Autorización Directa'
+      : '<i class="fa-solid fa-file-contract" aria-hidden="true"></i> Emitir Constancia Formal de Préstamo (RN-PRE-01)';
+  }
+}
+
+function emitirPrestamoDemo() {
+  showToast(
+    gerenteDisponible
+      ? 'Préstamo registrado con autorización directa del gerente (plazo 7 días).'
+      : 'Constancia Formal RN-PRE-01 emitida por Almacenero (plazo máximo 7 días).'
+  );
+}
+
+function demoAction(msg) {
+  showToast(msg);
+}
+
+function safeStorageGet(k) {
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+
+function safeStorageSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(txt).then(function () {
+      showToast('Copiado: ' + txt);
+    }).catch(function () {
+      fallbackCopy(txt);
+    });
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copiado: ' + txt);
+  } catch (e) {
+    showToast('Texto: ' + txt);
+  }
+}
+
+function toggleCheck(idx, isChecked) {
+  safeStorageSet('figma_cap_' + idx, isChecked ? '1' : '0');
+  updateChecklistProgress();
+}
+
+function updateChecklistProgress() {
+  var done = 0;
+  for (var i = 0; i < CAPTURAS.length; i++) {
+    if (safeStorageGet('figma_cap_' + i) === '1') done++;
+  }
+  var prog = document.getElementById('checklistProgress');
+  if (prog) prog.textContent = 'Progreso guardado: ' + done + ' / ' + CAPTURAS.length + ' capturas marcadas';
+}
+
+function renderChecklist() {
+  var box = document.getElementById('checklistContainer');
+  if (!box) return;
+  var rows = CAPTURAS.map(function (item, i) {
+    var file = item[0];
+    var desc = item[1];
+    var checked = safeStorageGet('figma_cap_' + i) === '1' ? 'checked' : '';
+    return '<div class="check-row">' +
+      '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">' +
+        '<input type="checkbox" ' + checked + ' onchange="toggleCheck(' + i + ', this.checked)">' +
+        '<span><code onclick="event.preventDefault();copyText(\'' + file + '\')" title="Clic para copiar nombre">' + file + '</code> — ' + desc + '</span>' +
+      '</label>' +
+      '<button type="button" class="tab" style="padding:4px 10px;font-size:0.78rem;" onclick="copyText(\'' + file + '\')">Copiar nombre</button>' +
+    '</div>';
+  }).join('');
+  box.innerHTML = '<div id="checklistProgress" style="font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:10px;"></div>' + rows;
+  updateChecklistProgress();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderChecklist();
+});
+</script>
+</body>
+</html>
